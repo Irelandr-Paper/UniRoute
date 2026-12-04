@@ -4,7 +4,7 @@
 
 Given an origin road, a destination road, and a departure time, UniRoute generates a connected sequence of road segments and predicts travel time along the route. Its road tokenizer builds embeddings from each city's road network, so a single trajectory generator can work across cities.
 
-[🚦 Xi’an demo](#xian-demo) · [🌍 Five-city experiments](#five-city-experiments) · [📊 Evaluation](#evaluation) · [📖 Citation](#citation)
+[📄 Paper with appendix](docs/UniRoute-extended.pdf) · [🚦 Xi’an demo](#xian-demo) · [🌍 Five-city experiments](#five-city-experiments) · [📊 Evaluation](#evaluation) · [📖 Citation](#citation)
 
 ![UniRoute framework showing the road tokenizer, the shared trajectory generator, and city- and OD-balanced training.](docs/framework.png)
 
