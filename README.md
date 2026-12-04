@@ -58,7 +58,7 @@ Open `outputs/demo/generator/evaluation_pooled.csv` for scores. The same directo
 
 **[⬇️ Download the five-city dataset (Google Drive, 556 MB)](https://drive.google.com/drive/folders/1i8P2s-VXjzYnsESDg12p4LcebB6Hcznc)**
 
-Move the bundled `dataset/Xian` sample aside, then extract each city ZIP into `dataset/`. From the repository root, build the five shortest-path matrices once before training. The matrices use about 10.2 GB of disk space.
+Move the bundled `dataset/Xian` sample aside, then extract each city ZIP into `dataset/`. From the repository root, build the five shortest-path matrices once before training. Budget about 51 GB of disk space for the matrices (10.2 GB) and default static caches (about 41 GB), plus space for the extracted data, trajectory caches, and training outputs.
 
 ```bash
 (
@@ -112,6 +112,8 @@ The paper protocol fixes 10,000 test trips per city (seed 42) and generates thre
 | Distance, Radius, Duration | Jensen–Shannon distance between real and generated distributions of trip length, spatial spread, and travel time | Lower |
 | LocFreq | Jensen–Shannon distance between grid-cell visit frequencies | Lower |
 | Dest_ACC, LCSS | Destination accuracy and normalized road-sequence similarity | Higher |
+
+`Dest_ACC` and `LCSS` average scores across all generated routes, while their `_best` columns average the highest score for each test trip.
 
 ## Citation
 
