@@ -56,7 +56,18 @@ Open `outputs/demo/generator/evaluation_pooled.csv` for scores. The same directo
 
 **Data acknowledgment.** We thank the VecCity team for sharing the road networks and trajectories that we adapted for our experiments in **Beijing, Chengdu, Xi’an, Porto, and San Francisco**. [VecCity project and datasets](https://github.com/Beihang-BIGSCity/VecCity)
 
-The full UniRoute dataset will be distributed separately. Place the processed city folders under `dataset/` using the names `Beijing`, `Chengdu`, `Xian`, `Porto`, and `SanFrancisco`. Each follows the [Xi’an file layout](dataset/Xian/) and requires an `SPL.npy` matrix.
+**[⬇️ Download the five-city dataset (Google Drive, 556 MB)](https://drive.google.com/drive/folders/1i8P2s-VXjzYnsESDg12p4LcebB6Hcznc)**
+
+Move the bundled `dataset/Xian` sample aside, then extract each city ZIP into `dataset/`. From the repository root, build the five shortest-path matrices once before training. The matrices use about 10.2 GB of disk space.
+
+```bash
+(
+  set -e
+  for city in Beijing Chengdu Xian Porto SanFrancisco; do
+    python scripts/preprocess/build_dist_matrix.py --root_path dataset --dataset_name "$city"
+  done
+)
+```
 
 ### Universal training
 
@@ -94,7 +105,7 @@ The script evaluates target-city training budgets of 1%, 5%, 10%, and 25%. Use `
 
 ## Evaluation
 
-The paper protocol fixes 10,000 test trips per city (seed 42) and generates three routes per trip. Runs reuse the same `dataset/<City>/transfer_test_sets/<City>_n10000_seed42/natural.csv` file. The primary results are in `evaluation_pooled.csv` in each run directory.
+The paper protocol fixes 10,000 test trips per city (seed 42) and generates three routes per trip. The first run samples and saves the test trips to `dataset/<City>/transfer_test_sets/<City>_n10000_seed42/natural.csv`. Later runs reuse them. The primary results are in `evaluation_pooled.csv` in each run directory.
 
 | Metric | What it measures | Better |
 | --- | --- | --- |
