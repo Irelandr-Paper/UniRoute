@@ -54,7 +54,9 @@ Open `outputs/demo/generator/evaluation_pooled.csv` for scores. The same directo
 
 ## Five-city experiments
 
-The paper uses **Beijing, Chengdu, Xi’an, Porto, and San Francisco**. The full dataset will be distributed separately. Place the processed city folders under `dataset/` using the names `Beijing`, `Chengdu`, `Xian`, `Porto`, and `SanFrancisco`. Each follows the [Xi’an file layout](dataset/Xian/) and requires an `SPL.npy` matrix.
+**Data acknowledgment.** We thank the VecCity team for sharing the road networks and trajectories that we adapted for our experiments in **Beijing, Chengdu, Xi’an, Porto, and San Francisco**. [VecCity project and datasets](https://github.com/Beihang-BIGSCity/VecCity)
+
+The full UniRoute dataset will be distributed separately. Place the processed city folders under `dataset/` using the names `Beijing`, `Chengdu`, `Xian`, `Porto`, and `SanFrancisco`. Each follows the [Xi’an file layout](dataset/Xian/) and requires an `SPL.npy` matrix.
 
 ### Universal training
 
