@@ -1,0 +1,2 @@
+# Parallel exact betweenness centrality for hyperedge construction.
+networkit==11.2.2

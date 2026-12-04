@@ -1,0 +1,8 @@
+# Install the PyTorch wheel for your CPU or CUDA version first.
+torch>=2.6,<3
+torch-geometric==2.5.3
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.14.0
+tqdm==4.66.4
+networkx==3.7
